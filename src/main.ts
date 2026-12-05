@@ -125,3 +125,82 @@ if (adjacentSeats !== null) {
 }
 // 12. Display the final seating arrangement
 displaySeats(seatingMatrix);
+
+ 
+// 13. TEST SCENARIOS
+
+// Scenario 1: Empty cinema
+console.log("\n--- SCENARIO 1: EMPTY CINEMA ---");
+
+const emptyCinema = initializeSeats();
+
+console.log("Available seats:", countAvailableSeats(emptyCinema));
+console.log("Occupied seats:", countOccupiedSeats(emptyCinema));
+
+const emptyCinemaPair = findAdjacentSeats(emptyCinema);
+
+if (emptyCinemaPair !== null) {
+    console.log("Adjacent seats:", emptyCinemaPair);
+}
+
+// Scenario 2: Partially occupied cinema
+console.log("\n--- SCENARIO 2: PARTIALLY OCCUPIED CINEMA ---");
+
+const partialCinema = initializeSeats();
+
+reserveSeat(partialCinema, 0, 0);
+reserveSeat(partialCinema, 2, 4);
+reserveSeat(partialCinema, 5, 7);
+
+console.log("Available seats:", countAvailableSeats(partialCinema));
+console.log("Occupied seats:", countOccupiedSeats(partialCinema));
+
+const partialCinemaPair = findAdjacentSeats(partialCinema);
+
+if (partialCinemaPair !== null) {
+    console.log("Adjacent seats:", partialCinemaPair);
+}
+
+// Scenario 3: Almost full cinema
+console.log("\n--- SCENARIO 3: ALMOST FULL CINEMA ---");
+
+const almostFullCinema = initializeSeats();
+
+for (let row = 0; row < ROWS; row++) {
+    for (let column = 0; column < COLUMNS; column++) {
+        almostFullCinema[row][column] = 1;
+    }
+}
+
+// Leave two non-adjacent seats available
+almostFullCinema[0][0] = 0;
+almostFullCinema[0][2] = 0;
+
+console.log("Available seats:", countAvailableSeats(almostFullCinema));
+console.log("Occupied seats:", countOccupiedSeats(almostFullCinema));
+
+const almostFullPair = findAdjacentSeats(almostFullCinema);
+
+if (almostFullPair !== null) {
+    console.log("Adjacent seats:", almostFullPair);
+}
+
+// Scenario 4: Completely full cinema
+console.log("\n--- SCENARIO 4: COMPLETELY FULL CINEMA ---");
+
+const fullCinema = initializeSeats();
+
+for (let row = 0; row < ROWS; row++) {
+    for (let column = 0; column < COLUMNS; column++) {
+        fullCinema[row][column] = 1;
+    }
+}
+
+console.log("Available seats:", countAvailableSeats(fullCinema));
+console.log("Occupied seats:", countOccupiedSeats(fullCinema));
+
+const fullCinemaPair = findAdjacentSeats(fullCinema);
+
+if (fullCinemaPair !== null) {
+    console.log("Adjacent seats:", fullCinemaPair);
+}
